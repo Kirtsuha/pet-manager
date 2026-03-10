@@ -14,6 +14,13 @@ import java.util.List;
 public class UserDto {
     private Long id;
 
+    public UserDto(String name, String email, Integer age, List<@Valid PetDto> pets) {
+        this.name = name;
+        this.email = email;
+        this.age = age;
+        this.pets = pets;
+    }
+
     @NotBlank(message = "Username cannot be blank")
     @Size(min=3, max=50, message = "Username length must be between 3 and 50 characters")
     private String name;

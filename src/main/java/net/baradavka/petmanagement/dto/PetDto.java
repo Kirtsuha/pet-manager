@@ -13,6 +13,11 @@ import lombok.NoArgsConstructor;
 public class PetDto {
     private Long id;
 
+    public PetDto(String name, Long userId) {
+        this.name = name;
+        this.userId = userId;
+    }
+
     @NotBlank(message = "Pet name cannot be blank")
     @Size(min=3, max=50, message = "Pet name length must be between 3 and 50 characters")
     private String name;
