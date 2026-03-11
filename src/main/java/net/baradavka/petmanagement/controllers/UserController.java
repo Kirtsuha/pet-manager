@@ -3,18 +3,46 @@ package net.baradavka.petmanagement.controllers;
 import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.dto.UserDto;
 import net.baradavka.petmanagement.service.UserService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/users")
 public class UserController {
     private final UserService userService;
 
-    @PostMapping("/user")
-    public ResponseEntity<UserDto> createUser (@RequestBody UserDto userDto) {
+    @PostMapping
+    public ResponseEntity<UserDto> createUser (
+            @RequestBody UserDto userDto
+    ) {
         UserDto createdUser = userService.create(userDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserDto> updateUser (
+            @PathVariable Long id,
+            @RequestBody UserDto userDto
+    ) {
+        UserDto updatedUser = userService.update(id, userDto);
+        return ResponseEntity.ok(updatedUser);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteUser(
+            @PathVariable Long id
+    ) {
+        userService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserDto> getUser(
+            @PathVariable Long id
+    ) {
+        UserDto user = userService.read(id);
+        return ResponseEntity.ok(user);
     }
 }
