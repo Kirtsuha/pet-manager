@@ -3,8 +3,7 @@ package net.baradavka.petmanagement.service;
 import jakarta.validation.ValidationException;
 import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.domain.User;
-import net.baradavka.petmanagement.dto.PetDto;
-import net.baradavka.petmanagement.dto.UserDto;
+
 import net.baradavka.petmanagement.exceptions.ResourceNotFoundException;
 import net.baradavka.petmanagement.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -17,44 +16,28 @@ import java.util.stream.Collectors;
 public class UserService {
     private final UserRepository userRepository;
 
-    public UserDto create(UserDto dto) {
-        User user = new User(
-                dto.getName(),
-                dto.getEmail(),
-                dto.getAge(),
-                new ArrayList<>()
-        );
-
-        User savedUser = userRepository.saveUser(user);
-        return new UserDto(savedUser, null);
+    public User create(User user) {
+        return userRepository.saveUser(user);
     }
 
-    public UserDto update(Long id, UserDto dto) {
+    public User update(Long id, User user) {
         if (!userRepository.exists(id)) {
             throw new ResourceNotFoundException("User not found");
         }
-        User user = new User(
-                dto.getName(),
-                dto.getEmail(),
-                dto.getAge(),
-                null
-        );
-        User updatedUser = userRepository.updateUser(id, user);
-        return new UserDto(updatedUser, null); // TODO implement Pets
+        return userRepository.updateUser(id, user);
     }
 
-    public void delete(Long id) {
+    public User delete(Long id) {
         if (!userRepository.exists(id)) {
             throw new ResourceNotFoundException("User not found");
         }
-        userRepository.delete(id);
+        return userRepository.delete(id);
     }
 
-    public UserDto read(Long id) {
+    public User read(Long id) {
         if (!userRepository.exists(id)) {
             throw new ResourceNotFoundException("User not found");
         }
-        User foundUser = userRepository.read(id);
-        return new UserDto(foundUser, null); // TODO implement Pets
+        return userRepository.read(id);
     }
 }

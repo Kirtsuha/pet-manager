@@ -28,8 +28,8 @@ public class UserRepository {
         return user;
     }
 
-    public void delete(Long id) {
-        userMap.remove(id);
+    public User delete(Long id) {
+        return userMap.remove(id);
     }
 
     public User read(Long id) {

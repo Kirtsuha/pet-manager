@@ -2,6 +2,7 @@ package net.baradavka.petmanagement.controllers;
 
 import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.dto.UserDto;
+import net.baradavka.petmanagement.service.PetUserOrchestrator;
 import net.baradavka.petmanagement.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,13 +12,13 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/api/users")
 public class UserController {
-    private final UserService userService;
+    private final PetUserOrchestrator userService;
 
     @PostMapping
     public ResponseEntity<UserDto> createUser (
             @RequestBody UserDto userDto
     ) {
-        UserDto createdUser = userService.create(userDto);
+        UserDto createdUser = userService.createUser(userDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
 
@@ -26,7 +27,7 @@ public class UserController {
             @PathVariable Long id,
             @RequestBody UserDto userDto
     ) {
-        UserDto updatedUser = userService.update(id, userDto);
+        UserDto updatedUser = userService.updateUserWithPets(id, userDto);
         return ResponseEntity.ok(updatedUser);
     }
 
@@ -34,7 +35,7 @@ public class UserController {
     public ResponseEntity<?> deleteUser(
             @PathVariable Long id
     ) {
-        userService.delete(id);
+        userService.deleteUserWithPets(id);
         return ResponseEntity.noContent().build();
     }
 
@@ -42,7 +43,7 @@ public class UserController {
     public ResponseEntity<UserDto> getUser(
             @PathVariable Long id
     ) {
-        UserDto user = userService.read(id);
+        UserDto user = userService.readUser(id);
         return ResponseEntity.ok(user);
     }
 }

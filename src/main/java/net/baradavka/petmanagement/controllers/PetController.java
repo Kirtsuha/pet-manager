@@ -3,6 +3,7 @@ package net.baradavka.petmanagement.controllers;
 import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.dto.PetDto;
 import net.baradavka.petmanagement.service.PetService;
+import net.baradavka.petmanagement.service.PetUserOrchestrator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,11 +12,11 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/api/pets")
 public class PetController {
-    private final PetService petService;
+    private final PetUserOrchestrator petService;
 
     @PostMapping
     public ResponseEntity<PetDto> post(@RequestBody PetDto dto) {
-        PetDto createdPet = petService.create(dto);
+        PetDto createdPet = petService.createPetWithUser(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPet);
     }
 
@@ -24,19 +25,19 @@ public class PetController {
             @PathVariable Long id,
             @RequestBody PetDto dto
     ) {
-        PetDto updatedPet = petService.update(id, dto);
+        PetDto updatedPet = petService.updatePet(id, dto);
         return ResponseEntity.ok(updatedPet);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<PetDto> delete(@PathVariable Long id) {
-        petService.delete(id);
+        petService.deletePetWithUser(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<PetDto> get(@PathVariable Long id) {
-        PetDto dto = petService.read(id);
+        PetDto dto = petService.readPet(id);
         return ResponseEntity.ok(dto);
     }
 }

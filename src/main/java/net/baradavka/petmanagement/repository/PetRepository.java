@@ -28,8 +28,8 @@ public class PetRepository {
         return pet;
     }
 
-    public void delete(Long id) {
-        petMap.remove(id);
+    public Pet delete(Long id) {
+        return petMap.remove(id);
     }
 
     public Pet read(Long id) {

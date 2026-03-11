@@ -15,46 +15,28 @@ import java.util.stream.Collectors;
 public class PetService {
     private final PetRepository petRepository;
 
-    public PetDto create(PetDto dto) {
-        Pet pet = new Pet(
-                dto.getUserId(),
-                dto.getName()
-        );
-        Pet savedPet = petRepository.create(pet);
-        return new PetDto(savedPet);
+    public Pet create(Pet pet) {
+        return petRepository.create(pet);
     }
 
-    public PetDto update(Long id, PetDto dto) {
+    public Pet read(Long id) {
         if (!petRepository.exist(id)) {
             throw new ResourceNotFoundException("Pet not found");
         }
-        Pet pet = new Pet(
-                dto.getUserId(),
-                dto.getName()
-        );
-        Pet updatedPet = petRepository.update(id, pet);
-        return new PetDto(updatedPet);
+        return petRepository.read(id);
     }
 
-    public void delete(Long id) {
+    public Pet update(Long id, Pet pet) {
         if (!petRepository.exist(id)) {
             throw new ResourceNotFoundException("Pet not found");
         }
-        petRepository.delete(id);
+        return petRepository.update(id, pet);
     }
 
-    public PetDto read(Long id) {
+    public Pet delete(Long id) {
         if (!petRepository.exist(id)) {
             throw new ResourceNotFoundException("Pet not found");
         }
-        Pet pet = petRepository.read(id);
-        return new PetDto(pet);
-    }
-
-    public List<PetDto> listIdToListPet(List<Long> listId) {
-        return listId.stream()
-                .map(petRepository::read)
-                .map(PetDto::new)
-                .toList();
+        return petRepository.delete(id);
     }
 }
