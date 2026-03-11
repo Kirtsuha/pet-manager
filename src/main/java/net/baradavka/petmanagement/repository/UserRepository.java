@@ -11,8 +11,7 @@ public class UserRepository {
     private long idCounter = 0L;
 
     public User saveUser(User user) {
-        idCounter++;
-        user.setId(idCounter);
+        user.setId(idCounter++);
         userMap.put(user.getId(), user);
         return user;
     }

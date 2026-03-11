@@ -41,5 +41,5 @@ public class UserDto {
     private Integer age;
 
     @Null(message = "Pets must be managed through /api/pets endpoint")
-    private List<@Valid PetDto> pets = new ArrayList<>();
+    private List<@Valid PetDto> pets;
 }

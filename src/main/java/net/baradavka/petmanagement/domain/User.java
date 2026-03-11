@@ -2,6 +2,7 @@ package net.baradavka.petmanagement.domain;
 
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -18,6 +19,6 @@ public class User {
         this.name = name;
         this.email = email;
         this.age = age;
-        this.petsId = petsId;
+        this.petsId = petsId == null ? new ArrayList<>() : petsId;
     }
 }

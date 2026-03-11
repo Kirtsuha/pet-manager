@@ -90,7 +90,7 @@ public class PetUserOrchestrator {
     }
 
     private List<PetDto> printPets(User user) {
-        return user.getPetsId().stream()
+        return user.getPetsId() == null ? null : user.getPetsId().stream()
                 .map(petService::delete)
                 .map(PetDto::new)
                 .toList();
