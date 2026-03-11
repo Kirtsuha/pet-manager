@@ -64,7 +64,7 @@ public class PetControllerTest {
         );
 
         String petJson = objectMapper.writeValueAsString(pet);
-        String createdPetJson = mockMvc.perform(post("/api/pets")
+        mockMvc.perform(post("/api/pets")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(petJson)
                 )
@@ -81,7 +81,7 @@ public class PetControllerTest {
         );
 
         String petJson = objectMapper.writeValueAsString(pet);
-        String createdPetJson = mockMvc.perform(post("/api/pets")
+        mockMvc.perform(post("/api/pets")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(petJson)
                 )
@@ -116,7 +116,7 @@ public class PetControllerTest {
 
     @Test
     void shouldReturnNotFoundWhenPetNotPresent() throws Exception {
-        String userJson = mockMvc.perform(get("/api/pets/{id}", Integer.MAX_VALUE)
+        mockMvc.perform(get("/api/pets/{id}", Integer.MAX_VALUE)
                 )
                 .andExpect(status().isNotFound())
                 .andReturn()

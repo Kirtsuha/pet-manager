@@ -54,7 +54,7 @@ public class UserControllerTest {
                 null, "pasha@mail.com", 33, null
         );
         String userJson = objectMapper.writeValueAsString(user);
-        String createdUserJson = mockMvc.perform(post("/api/users")
+        mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(userJson)
                 )
@@ -85,7 +85,7 @@ public class UserControllerTest {
 
     @Test
     void shouldReturnNotFoundWhenUserNotPresent() throws Exception {
-        String userJson = mockMvc.perform(get("/api/users/{id}", Integer.MAX_VALUE)
+        mockMvc.perform(get("/api/users/{id}", Integer.MAX_VALUE)
                 )
                 .andExpect(status().isNotFound())
                 .andReturn()

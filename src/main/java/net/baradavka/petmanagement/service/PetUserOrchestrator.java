@@ -42,10 +42,10 @@ public class PetUserOrchestrator {
         return new UserDto(userService.update(userId, user), pets);
     }
 
-    public UserDto deleteUserWithPets(Long userId) {
+    public void deleteUserWithPets(Long userId) {
         User user = userService.delete(userId);
         var pets = printPets(user);
-        return new UserDto(user, pets);
+        new UserDto(user, pets);
     }
 
 
@@ -77,7 +77,7 @@ public class PetUserOrchestrator {
         return new PetDto(petService.update(id, pet));
     }
 
-    public PetDto deletePetWithUser(Long id) {
+    public void deletePetWithUser(Long id) {
         Pet deletedPet = petService.delete(id);
         User user = userService.read(deletedPet.getUserId());
 
@@ -86,7 +86,7 @@ public class PetUserOrchestrator {
 
         user.setPetsId(petList);
         userService.update(user.getId(), user);
-        return new PetDto(deletedPet);
+        new PetDto(deletedPet);
     }
 
     private List<PetDto> printPets(User user) {
