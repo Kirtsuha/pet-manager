@@ -1,5 +1,6 @@
 package net.baradavka.petmanagement.controllers;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.dto.PetDto;
 import net.baradavka.petmanagement.service.PetUserOrchestrator;
@@ -14,7 +15,7 @@ public class PetController {
     private final PetUserOrchestrator petService;
 
     @PostMapping
-    public ResponseEntity<PetDto> post(@RequestBody PetDto dto) {
+    public ResponseEntity<PetDto> post(@Valid @RequestBody PetDto dto) {
         PetDto createdPet = petService.createPetWithUser(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPet);
     }
@@ -22,7 +23,7 @@ public class PetController {
     @PutMapping("/{id}")
     public ResponseEntity<PetDto> put(
             @PathVariable Long id,
-            @RequestBody PetDto dto
+            @Valid @RequestBody PetDto dto
     ) {
         PetDto updatedPet = petService.updatePet(id, dto);
         return ResponseEntity.ok(updatedPet);
