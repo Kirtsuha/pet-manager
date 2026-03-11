@@ -17,8 +17,8 @@ public class UserRepository {
         return user;
     }
 
-    public boolean exists(Long id) {
-        return userMap.containsKey(id);
+    public boolean notExist(Long id) {
+        return !userMap.containsKey(id);
     }
 
     public User updateUser(Long id, User user) {

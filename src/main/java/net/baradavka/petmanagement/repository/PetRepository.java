@@ -18,8 +18,8 @@ public class PetRepository {
         return pet;
     }
 
-    public boolean exist(Long id) {
-        return petMap.containsKey(id);
+    public boolean notExist(Long id) {
+        return !petMap.containsKey(id);
     }
 
     public Pet update(Long id, Pet pet) {

@@ -14,12 +14,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserDto {
-    public UserDto(String name, String email, Integer age, List<@Valid PetDto> pets) {
-        this.name = name;
-        this.email = email;
-        this.age = age;
-        this.pets = pets != null ? pets : new ArrayList<>();
-    }
 
     public UserDto(User user, List<PetDto> pets) {
         this.id = user.getId();

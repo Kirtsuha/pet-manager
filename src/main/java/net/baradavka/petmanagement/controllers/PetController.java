@@ -2,7 +2,6 @@ package net.baradavka.petmanagement.controllers;
 
 import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.dto.PetDto;
-import net.baradavka.petmanagement.service.PetService;
 import net.baradavka.petmanagement.service.PetUserOrchestrator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

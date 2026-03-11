@@ -7,7 +7,6 @@ import net.baradavka.petmanagement.dto.PetDto;
 import net.baradavka.petmanagement.dto.UserDto;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -39,7 +38,6 @@ public class PetUserOrchestrator {
                 dto.getAge(),
                 null
         );
-        User updatedUser = userService.update(userId, user);
         var pets = printPets(user);
         return new UserDto(userService.update(userId, user), pets);
     }

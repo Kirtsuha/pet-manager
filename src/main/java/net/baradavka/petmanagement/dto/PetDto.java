@@ -14,11 +14,6 @@ import net.baradavka.petmanagement.domain.Pet;
 public class PetDto {
     private Long id;
 
-    public PetDto(String name, Long userId) {
-        this.name = name;
-        this.userId = userId;
-    }
-
     public PetDto(Pet pet) {
         this.id = pet.getId();
         this.userId = pet.getUserId();
