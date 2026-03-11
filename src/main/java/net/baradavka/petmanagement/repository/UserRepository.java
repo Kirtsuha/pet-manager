@@ -8,7 +8,7 @@ import java.util.HashMap;
 @Service
 public class UserRepository {
     private final HashMap<Long, User> userMap = new HashMap<>();
-    private long idCounter;
+    private long idCounter = 0L;
 
     public User saveUser(User user) {
         idCounter++;

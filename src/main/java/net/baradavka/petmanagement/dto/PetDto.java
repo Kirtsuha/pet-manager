@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import net.baradavka.petmanagement.domain.Pet;
 
 @Data
 @AllArgsConstructor
@@ -16,6 +17,12 @@ public class PetDto {
     public PetDto(String name, Long userId) {
         this.name = name;
         this.userId = userId;
+    }
+
+    public PetDto(Pet pet) {
+        this.id = pet.getId();
+        this.userId = pet.getUserId();
+        this.name = pet.getName();
     }
 
     @NotBlank(message = "Pet name cannot be blank")

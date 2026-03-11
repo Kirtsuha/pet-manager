@@ -1,6 +1,7 @@
 package net.baradavka.petmanagement.service;
 
 import jakarta.validation.ValidationException;
+import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.domain.User;
 import net.baradavka.petmanagement.dto.PetDto;
 import net.baradavka.petmanagement.dto.UserDto;
@@ -12,12 +13,9 @@ import java.util.ArrayList;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
     private final UserRepository userRepository;
-
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
 
     public UserDto create(UserDto dto) {
         User user = new User(
