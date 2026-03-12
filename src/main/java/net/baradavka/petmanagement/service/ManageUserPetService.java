@@ -11,7 +11,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class PetUserOrchestrator {
+public class ManageUserPetService {
     private final UserService userService;
     private final PetService petService;
 
@@ -44,8 +44,8 @@ public class PetUserOrchestrator {
 
     public void deleteUserWithPets(Long userId) {
         User user = userService.delete(userId);
-        var pets = printPets(user);
-        new UserDto(user, pets);
+        user.getPetsId().stream()
+                .map(petService::delete);
     }
 
 
@@ -91,7 +91,7 @@ public class PetUserOrchestrator {
 
     private List<PetDto> printPets(User user) {
         return user.getPetsId() == null ? null : user.getPetsId().stream()
-                .map(petService::delete)
+                .map(petService::read)
                 .map(PetDto::new)
                 .toList();
     }

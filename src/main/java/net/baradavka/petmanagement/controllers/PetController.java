@@ -3,7 +3,7 @@ package net.baradavka.petmanagement.controllers;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import net.baradavka.petmanagement.dto.PetDto;
-import net.baradavka.petmanagement.service.PetUserOrchestrator;
+import net.baradavka.petmanagement.service.ManageUserPetService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/api/pets")
 public class PetController {
-    private final PetUserOrchestrator petService;
+    private final ManageUserPetService petService;
 
     @PostMapping
     public ResponseEntity<PetDto> post(@Valid @RequestBody PetDto dto) {

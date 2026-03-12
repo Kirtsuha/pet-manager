@@ -2,7 +2,7 @@ package net.baradavka.petmanagement;
 
 import net.baradavka.petmanagement.domain.User;
 import net.baradavka.petmanagement.dto.UserDto;
-import net.baradavka.petmanagement.service.PetUserOrchestrator;
+import net.baradavka.petmanagement.service.ManageUserPetService;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -24,7 +24,7 @@ public class UserControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private PetUserOrchestrator orchestrator;
+    private ManageUserPetService orchestrator;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
